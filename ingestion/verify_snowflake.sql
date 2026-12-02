@@ -1,3 +1,4 @@
+USE ROLE ACCOUNTADMIN;
 USE WAREHOUSE geopulse_wh;
 USE SCHEMA geopulse.raw;
 
