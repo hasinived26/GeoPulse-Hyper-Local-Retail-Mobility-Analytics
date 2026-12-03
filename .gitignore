@@ -17,3 +17,13 @@ venv/
 
 # Ignore accidental nested repository
 /GeoPulse-Hyper-Local-Retail-Mobility-Analytics/
+
+.keys/
+*.p8
+
+.venv-spark/
+data/matches*/
+data/stores_many.csv
+dbt_geopulse/target/
+dbt_geopulse/logs/
+spark-warehouse/
