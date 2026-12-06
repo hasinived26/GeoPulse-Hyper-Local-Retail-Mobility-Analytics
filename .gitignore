@@ -15,4 +15,7 @@ venv/
 .vscode/
 
 # Ignore accidental nested repository
-/GeoPulse-Hyper-Local-Retail-Mobility-Analytics/
+dbt_geopulse/target/
+dbt_geopulse/logs/
+data_mock/
+data_geolife/

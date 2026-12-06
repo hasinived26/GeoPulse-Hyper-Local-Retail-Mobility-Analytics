@@ -1,0 +1,23 @@
+version: 2
+models:
+  - name: stg_stores
+    columns:
+      - name: store_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['existing', 'candidate']
+  - name: fct_footfall_hourly
+    columns:
+      - name: store_id
+        tests:
+          - relationships:
+              to: ref('stg_stores')
+              field: store_id
+      - name: unique_visitors
+        tests: [not_null]
+  - name: fct_store_overlap
+    columns:
+      - name: pct_intercepted
+        tests: [not_null]
