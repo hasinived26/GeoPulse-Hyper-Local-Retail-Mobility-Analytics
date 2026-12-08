@@ -1,0 +1,10 @@
+radius_m,candidate,existing,existing_morning_devices,shared_devices,pct_intercepted
+300,B,A,753,261,34.7
+300,B,C,345,173,50.1
+300,B,D,203,9,4.4
+500,B,A,1373,673,49.0
+500,B,C,569,437,76.8
+500,B,D,341,42,12.3
+1000,B,A,2409,1706,70.8
+1000,B,C,969,931,96.1
+1000,B,D,649,271,41.8
