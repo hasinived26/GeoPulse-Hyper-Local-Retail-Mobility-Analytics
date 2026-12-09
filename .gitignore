@@ -19,3 +19,8 @@ dbt_geopulse/target/
 dbt_geopulse/logs/
 data_mock/
 data_geolife/
+
+
+dashboard/node_modules/
+dashboard/dist/
+output_geolife/

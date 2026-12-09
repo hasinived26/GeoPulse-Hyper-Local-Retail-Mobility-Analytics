@@ -1,0 +1,5 @@
+store_id,store_name,lat,lon,status
+A,"Store A (existing, centre)",12.9716,77.5946,existing
+C,"Store C (existing, east)",12.985,77.61,existing
+D,"Store D (existing, south-west)",12.955,77.57,existing
+B,"Store B (candidate, 5th St)",12.9775,77.6,candidate
