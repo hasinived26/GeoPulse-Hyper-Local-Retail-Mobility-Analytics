@@ -1,41 +1,49 @@
 import subprocess
 import sys
+import logging
 from pathlib import Path
 
-# Get project root directory
+# Project directory
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-# Define pipeline stages in execution order
+# Create logs directory
+LOG_DIR = PROJECT_ROOT / "logs"
+LOG_DIR.mkdir(exist_ok=True)
+
+# Configure logging
+LOG_FILE = LOG_DIR / "pipeline.log"
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+    handlers=[
+        logging.FileHandler(LOG_FILE),
+        logging.StreamHandler()
+    ]
+)
+
+logger = logging.getLogger(__name__)
+
+# Pipeline stages
 pipeline_stages = [
     ("Clean GPS Dataset", "data_generation/clean_dataset.py"),
-
-    ("Validate Cleaned Dataset",
-     "data_generation/validate_cleaned_data.py"),
-
-    ("Generate Trajectory Summary",
-     "data_generation/trajectory_summary.py"),
-
-    ("Perform DBSCAN Clustering",
-     "data_generation/dbscan_clustering.py"),
-
-    ("Analyse Geographical Hotspots",
-     "data_generation/analyze_hotspots.py"),
-
-    ("Analyse Temporal Activity",
-     "data_generation/temporal_activity_analysis.py")
+    ("Validate Dataset", "data_generation/validate_cleaned_data.py"),
+    ("Generate Trajectory Summary", "data_generation/trajectory_summary.py"),
+    ("Perform DBSCAN Clustering", "data_generation/dbscan_clustering.py"),
+    ("Analyse Geographical Hotspots", "data_generation/analyze_hotspots.py"),
+    ("Analyse Temporal Activity", "data_generation/temporal_activity_analysis.py")
 ]
 
-print("=" * 55)
-print("GEOPULSE DATA PIPELINE")
-print("=" * 55)
+logger.info("=" * 50)
+logger.info("GEOPULSE DATA PIPELINE STARTED")
+logger.info("=" * 50)
 
-# Execute each pipeline stage
+# Execute pipeline
 for number, (stage_name, script_path) in enumerate(
     pipeline_stages, start=1
 ):
 
-    print(f"\nSTAGE {number}: {stage_name}")
-    print("-" * 55)
+    logger.info("STAGE %s STARTED: %s", number, stage_name)
 
     try:
         subprocess.run(
@@ -44,13 +52,18 @@ for number, (stage_name, script_path) in enumerate(
             check=True
         )
 
-        print(f"\nCompleted: {stage_name}")
+        logger.info("STAGE %s COMPLETED: %s", number, stage_name)
 
-    except subprocess.CalledProcessError:
-        print(f"\nPipeline failed at: {stage_name}")
+    except subprocess.CalledProcessError as error:
+        logger.exception(
+            "STAGE %s FAILED: %s",
+            number,
+            stage_name
+        )
+        logger.error("Pipeline stopped due to an error.")
         sys.exit(1)
 
 # Final status
-print("\n" + "=" * 55)
-print("GEOPULSE PIPELINE COMPLETED SUCCESSFULLY!")
-print("=" * 55)
+logger.info("=" * 50)
+logger.info("GEOPULSE PIPELINE COMPLETED SUCCESSFULLY")
+logger.info("=" * 50)
