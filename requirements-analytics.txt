@@ -1,0 +1,7 @@
+pandas
+numpy
+tabulate
+h3
+matplotlib
+pytest
+dbt-snowflake

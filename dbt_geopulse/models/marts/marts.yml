@@ -1,0 +1,11 @@
+version: 2
+models:
+  - name: fct_hex_footfall
+    description: Hourly unique visitors per H3 hexagon (res 9) for the Kepler.gl map.
+    columns:
+      - name: hex_id
+        tests: [not_null]
+      - name: hour_ts
+        tests: [not_null]
+      - name: unique_visitors
+        tests: [not_null]
