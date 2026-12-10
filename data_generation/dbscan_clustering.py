@@ -1,8 +1,11 @@
-
 import pandas as pd
 import numpy as np
 from sklearn.cluster import DBSCAN
 from pathlib import Path
+from config_loader import get_config
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # Load cleaned GPS dataset
 df = pd.read_csv("data/processed/gps_cleaned.csv")
@@ -19,9 +22,9 @@ coordinates = np.radians(
 )
 
 # DBSCAN parameters
-earth_radius = 6371000  # metres
-eps_distance = 100     # 100 metres
-min_samples = 10
+earth_radius = get_config("clustering", "earth_radius")
+eps_distance = get_config("clustering", "eps_distance")
+min_samples = get_config("clustering", "min_samples")
 
 # Convert distance into radians
 eps_radians = eps_distance / earth_radius
@@ -48,16 +51,13 @@ cluster_summary = clusters.groupby("Cluster").agg(
 ).reset_index()
 
 # Save results
-output_dir = Path("data/processed")
-output_dir.mkdir(parents=True, exist_ok=True)
-
 df.to_csv(
-    output_dir / "gps_clusters.csv",
+    PROJECT_ROOT / get_config("paths", "clustered_data"),
     index=False
 )
 
 cluster_summary.to_csv(
-    output_dir / "cluster_summary.csv",
+    PROJECT_ROOT / get_config("paths", "cluster_summary"),
     index=False
 )
 

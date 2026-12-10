@@ -1,9 +1,14 @@
-
 import pandas as pd
 from pathlib import Path
+from pathlib import Path
+from config_loader import get_config
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # Load DBSCAN clustered dataset
-df = pd.read_csv("data/processed/gps_clusters.csv")
+df = pd.read_csv(
+    PROJECT_ROOT / get_config("paths", "clustered_data")
+)
 
 # Convert timestamp
 df["Timestamp"] = pd.to_datetime(df["Timestamp"])
@@ -45,21 +50,21 @@ cluster_hourly_activity = (
 )
 
 # Save results
-output_dir = Path("data/processed")
+output_dir = PROJECT_ROOT / "data/processed"
 output_dir.mkdir(parents=True, exist_ok=True)
 
 hourly_activity.to_csv(
-    output_dir / "hourly_activity.csv",
+    PROJECT_ROOT / get_config("paths", "hourly_activity"),
     index=False
 )
 
 weekday_activity.to_csv(
-    output_dir / "weekday_activity.csv",
+    PROJECT_ROOT / get_config("paths", "weekday_activity"),
     index=False
 )
 
 cluster_hourly_activity.to_csv(
-    output_dir / "cluster_hourly_activity.csv",
+    PROJECT_ROOT / get_config("paths", "cluster_hourly_activity"),
     index=False
 )
 

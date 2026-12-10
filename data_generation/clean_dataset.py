@@ -1,10 +1,14 @@
-
 import pandas as pd
 import numpy as np
 from pathlib import Path
+from pathlib import Path
 
-# Load original GPS sample
-df = pd.read_csv("data/samples/gps_sample.csv")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+from config_loader import get_config
+
+input_path = PROJECT_ROOT / get_config("paths", "input_data")
+df = pd.read_csv(input_path)
 
 # Convert timestamp
 df["Timestamp"] = pd.to_datetime(df["Timestamp"])
@@ -51,7 +55,9 @@ df["Speed_kmh"] = (
 )
 
 # Flag suspicious records
-df["Is_Anomaly"] = df["Speed_kmh"] > 50
+speed_threshold = get_config("cleaning", "speed_threshold")
+
+df["Is_Anomaly"] = df["Speed_kmh"] > speed_threshold
 
 # Add record status
 df["Record_Status"] = np.where(
@@ -65,8 +71,9 @@ df["Record_Status"] = np.where(
 )
 
 # Save cleaned dataset
-output_path = Path("data/processed/gps_cleaned.csv")
+output_path = PROJECT_ROOT / get_config("paths", "cleaned_data")
 output_path.parent.mkdir(parents=True, exist_ok=True)
+df.to_csv(output_path, index=False)
 
 df.to_csv(output_path, index=False)
 

@@ -1,0 +1,44 @@
+
+# GeoPulse Configuration
+
+project:
+  name: GeoPulse
+  version: 1.0
+
+# Input and output paths
+paths:
+  input_data: data/samples/gps_sample.csv
+  cleaned_data: data/processed/gps_cleaned.csv
+
+  clustered_data: data/processed/spatial/gps_clusters.csv
+  cluster_summary: data/processed/spatial/cluster_summary.csv
+  hotspot_analysis: data/processed/spatial/hotspot_analysis.csv
+
+  trajectory_summary: data/processed/summaries/trajectory_summary.csv
+
+  hourly_activity: data/processed/temporal/hourly_activity.csv
+  weekday_activity: data/processed/temporal/weekday_activity.csv
+  cluster_hourly_activity: data/processed/temporal/cluster_hourly_activity.csv
+
+  spatial_output: data/processed/spatial
+  temporal_output: data/processed/temporal
+  summary_output: data/processed/summaries
+
+  log_file: logs/pipeline.log
+
+# Data cleaning settings
+cleaning:
+  speed_threshold: 50
+
+# DBSCAN clustering settings
+clustering:
+  eps_distance: 100
+  min_samples: 10
+  earth_radius: 6371000
+
+# Data validation settings
+validation:
+  latitude_min: -90
+  latitude_max: 90
+  longitude_min: -180
+  longitude_max: 180

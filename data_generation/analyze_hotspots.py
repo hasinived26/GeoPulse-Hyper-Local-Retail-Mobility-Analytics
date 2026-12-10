@@ -1,11 +1,17 @@
-
 import pandas as pd
 from pathlib import Path
+from pathlib import Path
+from config_loader import get_config
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 # Load DBSCAN results
-df = pd.read_csv("data/processed/gps_clusters.csv")
-summary = pd.read_csv("data/processed/cluster_summary.csv")
+df = pd.read_csv(
+    PROJECT_ROOT / get_config("paths", "clustered_data")
+)
 
+summary = pd.read_csv(
+    PROJECT_ROOT / get_config("paths", "cluster_summary")
+)
 # Calculate total analysed points
 total_points = len(df)
 
@@ -35,12 +41,11 @@ summary = summary.sort_values(
 summary["Hotspot_Rank"] = range(1, len(summary) + 1)
 
 # Save hotspot analysis
-output_path = Path(
-    "data/processed/hotspot_analysis.csv"
+output_path = PROJECT_ROOT / get_config(
+    "paths", "hotspot_analysis"
 )
 
 output_path.parent.mkdir(parents=True, exist_ok=True)
-
 summary.to_csv(output_path, index=False)
 
 # Display results

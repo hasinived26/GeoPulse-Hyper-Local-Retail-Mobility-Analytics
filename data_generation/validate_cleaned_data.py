@@ -1,6 +1,10 @@
 import pandas as pd
+from pathlib import Path
+from config_loader import get_config
 
-df = pd.read_csv("data/processed/gps_cleaned.csv")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+input_path = PROJECT_ROOT / get_config("paths", "cleaned_data")
+df = pd.read_csv(input_path)
 
 print("CLEANED DATASET VALIDATION")
 print("=" * 40)

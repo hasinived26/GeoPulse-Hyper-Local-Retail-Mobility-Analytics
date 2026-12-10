@@ -1,9 +1,12 @@
-
 import pandas as pd
 from pathlib import Path
+from pathlib import Path
+from config_loader import get_config
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 # Load cleaned GPS dataset
-df = pd.read_csv("data/processed/gps_cleaned.csv")
+input_path = PROJECT_ROOT / get_config("paths", "cleaned_data")
+df = pd.read_csv(input_path)
 
 # Convert timestamp
 df["Timestamp"] = pd.to_datetime(df["Timestamp"])
@@ -54,9 +57,11 @@ summary = summary.merge(
 )
 
 # Save output
-output_path = Path("data/processed/trajectory_summary.csv")
-output_path.parent.mkdir(parents=True, exist_ok=True)
+output_path = PROJECT_ROOT / get_config(
+    "paths", "trajectory_summary"
+)
 
+output_path.parent.mkdir(parents=True, exist_ok=True)
 summary.to_csv(output_path, index=False)
 
 # Display results
