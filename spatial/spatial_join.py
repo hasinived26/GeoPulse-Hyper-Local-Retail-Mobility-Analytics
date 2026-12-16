@@ -58,9 +58,12 @@ def main():
         StructField("lon", DoubleType()),
         StructField("ts_local", StringType()),
     ])
-    n_files = len(list(Path("data/processed").glob("*.csv.gz")))
-    pings_uri = Path("data/processed").resolve().as_uri() + "/*.csv.gz"
-    pings = (sedona.read.csv(pings_uri, header=True, schema=schema)
+    ping_files = sorted(Path("data/processed").glob("*.csv.gz"))
+    if not ping_files:
+        raise FileNotFoundError("No processed ping files found in data/processed")
+    n_files = len(ping_files)
+    pings_uris = [ping_file.resolve().as_uri() for ping_file in ping_files]
+    pings = (sedona.read.csv(pings_uris, header=True, schema=schema)
              .withColumn("geom", F.expr("ST_Point(lon, lat)")))   # longitude FIRST
     pings.createOrReplaceTempView("pings")
 
