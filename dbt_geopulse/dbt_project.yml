@@ -1,0 +1,14 @@
+name: geopulse
+version: "1.0.0"
+config-version: 2
+profile: geopulse
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  geopulse:
+    staging:
+      +materialized: view     # cheap, always fresh
+    marts:
+      +materialized: table    # computed once, fast to read

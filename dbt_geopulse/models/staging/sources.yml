@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    database: geopulse
+    schema: raw
+    tables:
+      - name: pings
+      - name: stores
+      - name: ping_store_matches        # the Sedona result, uploaded in the browser
+      - name: ping_store_matches_sql    # created by spatial/sql_baseline.sql (cross-check)

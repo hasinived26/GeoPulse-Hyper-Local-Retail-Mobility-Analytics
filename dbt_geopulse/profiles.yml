@@ -1,0 +1,14 @@
+# For dbt running INSIDE Snowflake (Snowsight Workspaces): no keys, no passwords here.
+# account and user are placeholders; Snowflake supplies the real login.
+geopulse:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: placeholder
+      user: placeholder
+      role: ACCOUNTADMIN
+      warehouse: GEOPULSE_WH
+      database: GEOPULSE
+      schema: ANALYTICS
+      threads: 4
