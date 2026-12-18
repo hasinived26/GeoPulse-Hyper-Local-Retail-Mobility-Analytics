@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: fct_store_overlap
+    columns:
+      - name: store_a
+        tests: [not_null]
+      - name: store_b
+        tests: [not_null]
+      - name: time_window
+        tests:
+          - accepted_values:
+              values: ['morning', 'evening', 'all']
+
+  - name: fct_multi_store_share
+    columns:
+      - name: stores_visited
+        tests: [not_null]
+
+  - name: fct_hex_hourly_footfall
+    columns:
+      - name: hex_id
+        tests: [not_null]
+      - name: hour_of_day
+        tests: [not_null]
