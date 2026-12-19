@@ -2,12 +2,15 @@
 for all hours and for the morning window, plus the A/B overlap.
 Reads one user file at a time, so it works with all 182 users."""
 import pandas as pd
+from pathlib import Path
+
 from common import PROCESSED_DIR, haversine_m
 
 RADIUS_M = 500
 MORNING = (7, 10)   # local hours: from 07:00 up to (not including) 10:00
 
-stores = pd.read_csv("data/stores.csv")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+stores = pd.read_csv(PROJECT_ROOT / "data" / "stores.csv")
 
 # people[(store, window)] = set of device_ids; dots[...] = number of pings
 people = {(s, w): set() for s in stores["store_id"] for w in ("all", "morning")}
