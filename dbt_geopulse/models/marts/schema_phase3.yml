@@ -23,3 +23,10 @@ models:
         tests: [not_null]
       - name: hour_of_day
         tests: [not_null]
+
+  - name: fct_hex_period_footfall
+    columns:
+      - name: hex_id
+        tests: [not_null]
+      - name: period
+        tests: [not_null]
