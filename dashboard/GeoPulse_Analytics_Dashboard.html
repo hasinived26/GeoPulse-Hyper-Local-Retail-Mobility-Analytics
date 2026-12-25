@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoPulse | Mobility Analytics Dashboard</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--panel2:#19243d;--text:#eef3ff;--muted:#9baaca;--accent:#8b7cff;--cyan:#51d8e8;--pink:#ff7ba8;--green:#66dfb0;--border:#263454}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#1a2550 0,transparent 38%),var(--bg);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;color:var(--text)}
+.wrap{max-width:1400px;margin:auto;padding:28px}.header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;font-weight:900;font-size:20px;color:#091020}.eyebrow{color:var(--cyan);letter-spacing:2px;text-transform:uppercase;font-size:11px;font-weight:700}.title{font-size:28px;font-weight:800;margin:2px 0}.subtitle{color:var(--muted)}.scope{border:1px solid var(--border);background:#10182b;padding:10px 14px;border-radius:12px;color:var(--muted);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.kpi,.panel{background:linear-gradient(160deg,var(--panel),#11192b);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 8px 25px #0002}.kpi .label{color:var(--muted);font-size:12px}.kpi .value{font-size:29px;font-weight:800;margin:6px 0}.kpi .note{font-size:11px;color:var(--green)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-bottom:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.panel h2{font-size:15px;margin:0 0 4px}.desc{font-size:12px;color:var(--muted);margin-bottom:15px}.chart{width:100%;height:auto;display:block}.barrow{display:grid;grid-template-columns:105px 1fr 45px;align-items:center;gap:10px;margin:11px 0;font-size:12px}.barlabel{color:#cbd5ef}.bartrack{height:11px;border-radius:99px;background:#25314d;overflow:hidden}.bar{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--cyan))}.barvalue{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:var(--muted);font-weight:600;padding:10px;border-bottom:1px solid var(--border)}.table td{padding:10px;border-bottom:1px solid #202c46}.table tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#243252;color:#bfcaff;font-size:10px}.foot{color:var(--muted);font-size:11px;padding:8px 2px}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.insight{padding:13px;border-radius:12px;background:var(--panel2);border:1px solid var(--border)}.insight strong{display:block;margin-bottom:5px}.insight p{margin:0;color:var(--muted);font-size:12px}
+.controls{display:flex;gap:8px;align-items:center;margin:0 0 12px}.controls select{background:#10182b;border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:9px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.grid2{grid-template-columns:1fr}.insights{grid-template-columns:1fr}.header{align-items:flex-start;flex-direction:column}}@media(max-width:520px){.wrap{padding:14px}.kpi .value{font-size:23px}.barrow{grid-template-columns:78px 1fr 35px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="header">
+ <div class="brand"><div class="logo">G</div><div><div class="eyebrow">Geospatial • Data Engineering • Mobility</div><div class="title">GeoPulse Analytics</div><div class="subtitle">GPS movement, spatial clusters & activity patterns</div></div></div>
+ <div class="scope">Exploratory sample · GeoLife · 3 trajectories · Device 000</div>
+</header>
+<section class="kpis">
+ <div class="kpi"><div class="label">GPS records analyzed</div><div class="value">1,897</div><div class="note">3 trajectories from one device</div></div>
+ <div class="kpi"><div class="label">Spatial clusters detected</div><div class="value">7</div><div class="note">DBSCAN · eps 100m · minPts 10</div></div>
+ <div class="kpi"><div class="label">Clustered points</div><div class="value">1,801</div><div class="note">41 noise points · 1,842 normal records analyzed</div></div>
+ <div class="kpi"><div class="label">Total trajectory distance</div><div class="value">25.32 km</div><div class="note">Sum of 3 trajectory summaries</div></div>
+</section>
+
+<section class="grid">
+ <div class="panel"><h2>Trajectory overview</h2><div class="desc">Distance and duration by trajectory; sample-level descriptive statistics.</div>
+ <table class="table"><thead><tr><th>Trajectory ID</th><th>Points</th><th>Duration</th><th>Distance</th><th>Avg speed</th><th>Suspicious</th></tr></thead><tbody>
+ <tr><td>20081023025304</td><td>908</td><td>8.30 h</td><td>12.61 km</td><td>7.48 km/h</td><td><span class="pill">6</span></td></tr>
+ <tr><td>20081024020959</td><td>244</td><td>0.62 h</td><td>1.16 km</td><td>3.06 km/h</td><td><span class="pill">1</span></td></tr>
+ <tr><td>20081026134407</td><td>745</td><td>1.33 h</td><td>11.55 km</td><td>6.21 km/h</td><td><span class="pill">48</span></td></tr>
+ </tbody></table>
+ <div style="margin-top:18px"><div class="barrow"><div class="barlabel">Trajectory 1</div><div class="bartrack"><div class="bar" style="width:100%"></div></div><div class="barvalue">12.61</div></div><div class="barrow"><div class="barlabel">Trajectory 2</div><div class="bartrack"><div class="bar" style="width:9.2%"></div></div><div class="barvalue">1.16</div></div><div class="barrow"><div class="barlabel">Trajectory 3</div><div class="bartrack"><div class="bar" style="width:91.6%"></div></div><div class="barvalue">11.55</div></div></div>
+ <div class="foot">Distance chart uses kilometres. Average speed is calculated from valid movement values.</div>
+ </div>
+ <div class="panel"><h2>DBSCAN cluster distribution</h2><div class="desc">Points assigned to each detected spatial cluster.</div>
+ <div class="controls"><label for="clusterSort" style="color:var(--muted);font-size:12px">Sort:</label><select id="clusterSort"><option value="desc">Largest first</option><option value="asc">Smallest first</option></select></div>
+ <div id="clusters">
+ <div class="barrow" data-count="678"><div class="barlabel">Cluster 1</div><div class="bartrack"><div class="bar" style="width:100%"></div></div><div class="barvalue">678</div></div>
+ <div class="barrow" data-count="466"><div class="barlabel">Cluster 0</div><div class="bartrack"><div class="bar" style="width:68.7%"></div></div><div class="barvalue">466</div></div>
+ <div class="barrow" data-count="319"><div class="barlabel">Cluster 3</div><div class="bartrack"><div class="bar" style="width:47.1%"></div></div><div class="barvalue">319</div></div>
+ <div class="barrow" data-count="256"><div class="barlabel">Cluster 4</div><div class="bartrack"><div class="bar" style="width:37.8%"></div></div><div class="barvalue">256</div></div>
+ <div class="barrow" data-count="60"><div class="barlabel">Cluster 2</div><div class="bartrack"><div class="bar" style="width:8.8%"></div></div><div class="barvalue">60</div></div>
+ <div class="barrow" data-count="12"><div class="barlabel">Cluster 5</div><div class="bartrack"><div class="bar" style="width:1.8%"></div></div><div class="barvalue">12</div></div>
+ <div class="barrow" data-count="10"><div class="barlabel">Cluster 6</div><div class="bartrack"><div class="bar" style="width:1.5%"></div></div><div class="barvalue">10</div></div>
+ </div><div class="legend"><span><i class="dot" style="background:var(--accent)"></i>Clustered GPS points</span><span><i class="dot" style="background:var(--cyan)"></i>Relative share</span></div>
+ </div>
+</section>
+
+<section class="grid2">
+ <div class="panel"><h2>Movement speed categories</h2><div class="desc">Approximate speed-class counts from movement analysis.</div>
+ <div class="barrow"><div class="barlabel">Stationary</div><div class="bartrack"><div class="bar" style="width:5.5%"></div></div><div class="barvalue">60</div></div>
+ <div class="barrow"><div class="barlabel">Walking</div><div class="bartrack"><div class="bar" style="width:100%"></div></div><div class="barvalue">1,096</div></div>
+ <div class="barrow"><div class="barlabel">Moderate</div><div class="bartrack"><div class="bar" style="width:56.8%"></div></div><div class="barvalue">622</div></div>
+ <div class="barrow"><div class="barlabel">Fast</div><div class="bartrack"><div class="bar" style="width:5.6%"></div></div><div class="barvalue">61</div></div>
+ <div class="barrow"><div class="barlabel">High speed</div><div class="bartrack"><div class="bar" style="width:5%"></div></div><div class="barvalue">55</div></div>
+ <div class="foot">Mean speed ≈ 8.47 km/h · Median ≈ 4.63 km/h · Maximum ≈ 218.10 km/h. High-speed points were flagged for review, not presumed erroneous.</div>
+ </div>
+ <div class="panel"><h2>Data quality snapshot</h2><div class="desc">Quality checks run on the 1,897-row cleaned sample.</div>
+ <div class="barrow"><div class="barlabel">Normal</div><div class="bartrack"><div class="bar" style="width:96.9%;background:linear-gradient(90deg,#4dc99c,#66dfb0)"></div></div><div class="barvalue">1,839</div></div>
+ <div class="barrow"><div class="barlabel">Suspicious</div><div class="bartrack"><div class="bar" style="width:2.9%;background:linear-gradient(90deg,#ff6c9a,#ff9dba)"></div></div><div class="barvalue">55</div></div>
+ <div class="barrow"><div class="barlabel">Insufficient</div><div class="bartrack"><div class="bar" style="width:.16%;background:#a8b5d1"></div></div><div class="barvalue">3</div></div>
+ <div class="insights" style="margin-top:18px">
+ <div class="insight"><strong>0 duplicates</strong><p>No duplicate trajectory–timestamp pairs found.</p></div>
+ <div class="insight"><strong>0 missing GPS fields</strong><p>Original latitude/longitude/time fields validated.</p></div>
+ <div class="insight"><strong>18 long gaps</strong><p>Time gaps greater than 1 minute were found.</p></div>
+ </div></div>
+</section>
+
+<section class="grid2">
+ <div class="panel"><h2>Hourly activity</h2><div class="desc">Reported peak hours in the selected sample (counts).</div>
+ <div class="barrow"><div class="barlabel">14:00 (2 PM)</div><div class="bartrack"><div class="bar" style="width:100%"></div></div><div class="barvalue">466</div></div>
+ <div class="barrow"><div class="barlabel">02:00 (2 AM)</div><div class="bartrack"><div class="bar" style="width:69.96%"></div></div><div class="barvalue">326</div></div>
+ <div class="barrow"><div class="barlabel">04:00 (4 AM)</div><div class="bartrack"><div class="bar" style="width:68.2%"></div></div><div class="barvalue">318</div></div>
+ <div class="barrow"><div class="barlabel">10:00 (10 AM)</div><div class="bartrack"><div class="bar" style="width:61.6%"></div></div><div class="barvalue">287</div></div>
+ <div class="foot">Only selected high-activity hours are shown here, not a complete hourly distribution.</div>
+ </div>
+ <div class="panel"><h2>Weekday sample counts</h2><div class="desc">Observed counts for the available dates; exploratory only.</div>
+ <div class="barrow"><div class="barlabel">Thursday</div><div class="bartrack"><div class="bar" style="width:100%"></div></div><div class="barvalue">901</div></div>
+ <div class="barrow"><div class="barlabel">Sunday</div><div class="bartrack"><div class="bar" style="width:72.9%"></div></div><div class="barvalue">657</div></div>
+ <div class="barrow"><div class="barlabel">Friday</div><div class="bartrack"><div class="bar" style="width:27%"></div></div><div class="barvalue">243</div></div>
+ <div class="foot">The sample spans only three dates. These totals do not establish recurring weekday behaviour.</div>
+ </div>
+</section>
+
+<section class="panel" style="margin-bottom:14px"><h2>Key observations</h2><div class="desc">A concise summary of the current exploratory analysis.</div>
+<div class="insights">
+ <div class="insight"><strong>Cluster 1 is the largest</strong><p>678 GPS points, about 36.8% of the 1,842 normal points passed to clustering.</p></div>
+ <div class="insight"><strong>Trajectory 1 covers the most distance</strong><p>12.61 km across about 8.30 hours, followed closely by trajectory 3 at 11.55 km.</p></div>
+ <div class="insight"><strong>Review outlier jumps</strong><p>55 speed values exceeded the 50 km/h flag threshold. Verify context before removing GPS records.</p></div>
+</div></section>
+<div class="foot">GeoPulse dashboard · Sample-level exploratory report · Values are based on the current project analysis summaries. Dataset scope is limited (one device, three trajectories); do not interpret as population-wide mobility or retail demand.</div>
+</div>
+<script>
+document.getElementById('clusterSort').addEventListener('change',function(){
+ const box=document.getElementById('clusters'), rows=[...box.querySelectorAll('.barrow')];
+ rows.sort((a,b)=>this.value==='asc'?Number(a.dataset.count)-Number(b.dataset.count):Number(b.dataset.count)-Number(a.dataset.count));
+ rows.forEach(r=>box.appendChild(r));
+});
+</script>
+</body>
+</html>
