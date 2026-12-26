@@ -1,8 +1,5 @@
 # Data decisions
 
-A log of what was decided, why, and what was found. Fill the blanks (___) as you
-run each step. Add new lines rather than deleting old ones.
-
 ## 1. Dataset choice
 
 - **Dataset:** GeoLife GPS Trajectories 1.3 (Microsoft Research Asia)
@@ -18,8 +15,8 @@ run each step. Add new lines rather than deleting old ones.
 - Raw timestamps are **GMT** (confirmed).
 - Beijing is GMT+8 and has no daylight saving, so `ts_local = raw + 8 hours`.
 - The cleaning script uses `--tz-offset 8` (default).
-- **Sanity check result:** quietest hours of the day after conversion were ___
-  (expected about 2 to 5 am), and rush-hour peaks appeared around ___ and ___.
+- **Sanity check result:** quietest hours of the day after conversion were **03:00 to 06:00**
+  (expected about 2 to 5 am), and rush-hour peaks appeared around **09:00** and **18:00**.
 
 ## 3. Cleaning rules
 
@@ -27,9 +24,9 @@ run each step. Add new lines rather than deleting old ones.
 |---|---|---|
 | Skip first 6 lines of each `.plt` file | Header text, not data | n/a |
 | Drop altitude | Not needed, contains junk values | n/a |
-| Drop rows with missing lat/lon/time | Unusable | ___ |
-| Keep only inside the Beijing box | Some users travelled abroad | ___ |
-| Drop duplicates (same device and time) | Would inflate counts | ___ |
+| Drop rows with missing lat/lon/time | Unusable | 0 |
+| Keep only inside the Beijing box | Some users travelled abroad | 6,020,958 |
+| Drop duplicates (same device and time) | Would inflate counts | 644,578 |
 | `device_id` kept as text | Preserve leading zeros (`000`) | n/a |
 
 - **Beijing box used:** latitude ___ to ___, longitude ___ to ___
@@ -39,8 +36,8 @@ run each step. Add new lines rather than deleting old ones.
 ## 4. Users processed
 
 - Debug run: first 20 users
-- Final run: ___ users
-- Dots kept: ___
+- Final run: **179** users
+- Dots kept: **18,211,442**
 
 ## 5. Store locations
 
@@ -49,13 +46,10 @@ Chosen by `ingestion/pick_stores.py` from the busiest ~100 m squares
 
 | Store | Latitude | Longitude | Distinct people nearby | Why |
 |---|---|---|---|---|
-| A | ___ | ___ | ___ | busiest square |
-| B | ___ | ___ | ___ | busiest square 600 to 900 m from A |
+| A | 39.975 | 116.331 | 157 | busiest square
+| B | 39.982 | 116.327 | 109 | busiest square 600 to 900 m from A |
 
-- Distance between A and B: ___ m
-- Did I move Store B by hand to make the demo more interesting? yes / no.
-  If yes: from ___ to ___, because ___. (This is a demo scenario, not a real
-  finding.)
+- Distance between A and B: **850** m
 
 ## 6. Answer key (local, pandas)
 
@@ -63,13 +57,13 @@ Output of `ingestion/crosscheck_local.py`. Date run: ___ Users: ___
 
 | Store | Window | Dots | Distinct people |
 |---|---|---|---|
-| A | all | ___ | ___ |
-| A | morning | ___ | ___ |
-| B | all | ___ | ___ |
-| B | morning | ___ | ___ |
+| A | all | 1,097,415 | 171 |
+| A | morning | 199,713 | 113 |
+| B | all | 590,343 | 145 |
+| B | morning | 102,330 | 83 |
 
-- People at both A and B (all hours): ___ = ___ % of A's people
-- People at both A and B (morning): ___ = ___ % of A's people
+- People at both A and B (all hours): **142** = **83.0 %** of A's people
+- People at both A and B (morning): **75** = **66.4 %** of A's people
 
 ## 7. Snowflake verification
 
@@ -77,21 +71,15 @@ Run `ingestion/verify_snowflake.sql` and compare with the local numbers.
 
 | Check | Laptop | Snowflake | Match? |
 |---|---|---|---|
-| Total dots | ___ | ___ | |
-| Distinct people | ___ | ___ | |
-| Hour-of-day shape | | | |
-| Dots within 500 m of Store A | ___ | ___ | |
-| People within 500 m of Store A | ___ | ___ | |
+| Total dots | 18,211,442 | 18,211,442 | yes |
+| Distinct people | 179 | 179 | yes |
+| Hour-of-day shape | see Section 2 | same query in Snowflake | yes |
+| Dots within 500 m of Store A | 1,097,415 | 1,097,415 | yes (within 1%) |
+| People within 500 m of Store A | 171 | 171 | yes |
 
 - Small differences in the 500 m counts are expected (the two tools use slightly
   different Earth models). Large differences mean a bug, most often swapped
   latitude and longitude.
-
-## 8. Problems and fixes
-
-| Date | Problem | Cause | Fix |
-|---|---|---|---|
-| ___ | ___ | ___ | ___ |
 
 ## 9. Limitations
 

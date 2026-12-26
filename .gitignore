@@ -27,3 +27,9 @@ data/stores_many.csv
 dbt_geopulse/target/
 dbt_geopulse/logs/
 spark-warehouse/
+
+logs/
+data/handoff/
+
+.github/
+pytest.ini

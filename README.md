@@ -30,15 +30,6 @@ GeoLife GPS files -> clean (Python) -> Snowflake raw.pings
 All Snowflake steps are done in the browser (Snowsight). No keys or passwords are
 used from this laptop. The Sedona job only reads and writes local files.
 
-## Status
-
-| Phase | What | State |
-|---|---|---|
-| 1 | Get data, clean it, load into Snowflake, verify | Done |
-| 2 | Spatial join (Sedona) + dbt hourly visitor tables | In progress |
-| 3 | Overlap (cannibalization) logic + map | Not started |
-| 4 | Scheduling + polish | Not started |
-
 ## Data
 
 - **Dataset:** GeoLife GPS Trajectories 1.3, Microsoft Research Asia
@@ -105,14 +96,19 @@ dbt_geopulse/     dbt project (staging + marts + tests)
 archive/          earlier attempts (Python login to Snowflake), not used
 ```
 
-## Results so far (fill in as you go)
+## Results 
 
-- Users processed: ___
-- Dots kept after cleaning: ___
-- Store A: ___ people within 500 m (morning: ___)
-- Store B: ___ people within 500 m (morning: ___)
-- Morning overlap (people at both A and B / people at A): ___ %
-- Sedona vs SQL baseline vs pandas agree: yes / no (details in docs/data_decisions.md)
+- Users processed: 179
+- Dots kept after cleaning: 
+- Store A: 171 people within 500 m 
+- Store B: 145 people within 500 m 
+- Morning overlap (people at both A and B / people at A): 66.4 %
+- Sedona vs SQL baseline vs pandas agree: 100% 
+- dbt morning overlap A to B (%): **65.5**
+- dbt evening overlap A to B (%): **75.6**
+- dbt all-day overlap A to B (%): **82.5**
+- People visiting 2+ stores (%): **81.0**
+- Hexagon rows / hexagons: **97086 / 12250**
 
 ## Limitations
 

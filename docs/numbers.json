@@ -1,0 +1,23 @@
+{
+  "users": 179,
+  "dots": 18211442,
+  "quiet": "03:00 to 06:00",
+  "am_peak": "09:00",
+  "pm_peak": "18:00",
+  "people_a": 171,
+  "people_b": 145,
+  "overlap_morning_pct": 66.4,
+  "agree_pct": "100.00",
+  "cleaning": {
+    "raw": 24876978,
+    "missing": 0,
+    "outside_box": 6020958,
+    "duplicates": 644578,
+    "kept": 18211442
+  },
+  "distance_m": 850,
+  "overlap_all_pct": 83.0,
+  "overlap_all_people": 142,
+  "overlap_morning_people": 75,
+  "runtime_s": 97.5
+}

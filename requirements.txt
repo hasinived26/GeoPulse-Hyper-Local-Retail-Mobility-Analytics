@@ -7,3 +7,4 @@ shapely
 attrs
 snowflake-connector-python
 python-dotenv
+pytest
